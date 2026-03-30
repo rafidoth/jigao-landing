@@ -3,6 +3,7 @@
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { WordGlow } from "@/components/ui/word-glow";
+import { FloatingCard } from "@/components/ui/floating-card";
 import { Bricolage_Grotesque } from "next/font/google";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,21 @@ const bricolage = Bricolage_Grotesque({
 
 const audienceWords = ["learners", "educators", "hiring teams"];
 
+const studentAvatars = [
+    "/images/avatar1.png",
+    "/images/avatar2.png",
+    "/images/avatar3.png",
+];
+
+const studentQuote =
+    "Covered the syllabus twice. Solved past papers. Still no signal on what I actually know vs what I guessed. Practicing blind isn't confidence—it's noise.";
+
+const educatorQuote =
+    "Spent hours creating a test, only to realize half the questions were too easy and the other half too obscure. Balancing rigor and fairness shouldn't feel like guesswork.";
+
+const hiringQuote =
+    "We can test candidates at scale. Without monitoring, we can’t trust the scores for shortlisting.";
+
 export function Hero() {
     return (
         <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
@@ -20,6 +36,31 @@ export function Hero() {
             <div className="absolute inset-0 -z-10">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gradient-to-b from-zinc-100 to-transparent rounded-full blur-3xl opacity-50" />
             </div>
+
+            {/* Floating Card - Students (Top Left) */}
+            <FloatingCard
+                audience="Students"
+                avatars={studentAvatars}
+                quote={studentQuote}
+                className="hidden lg:block absolute left-4 xl:left-12 top-1/4 animate-float z-10"
+            />
+
+            {/* Floating Card - Educators (Right) */}
+            <FloatingCard
+                audience="Educators"
+                avatars={studentAvatars}
+                quote={educatorQuote}
+                className="hidden lg:block absolute right-4 xl:right-12 top-1/3 animate-float-reverse z-10"
+            />
+
+            {/* Floating Card - Hiring Teams (Bottom Left) */}
+            <FloatingCard
+                audience="Hiring Teams"
+                avatars={studentAvatars}
+                quote={hiringQuote}
+                className="hidden xl:block absolute left-4 xl:left-20 bottom-8 animate-float z-10"
+                style={{ animationDelay: "1s" }}
+            />
 
             <Container>
                 <div className="flex flex-col items-center text-center">

@@ -27,7 +27,7 @@ export function WordGlow({
     }, [words.length, interval]);
 
     return (
-        <span className={cn("inline", className)}>
+        <span className={cn("inline text-md", className)}>
             {words.map((word, index) => {
                 const isActive = index === activeIndex;
                 const isLast = index === words.length - 1;
@@ -40,16 +40,12 @@ export function WordGlow({
                                 "relative inline-block transition-all duration-700 ease-out",
                                 isActive
                                     ? "text-accent"
-                                    : "text-zinc-400"
+                                    : "text-zinc-400/30 text-2xl"
                             )}
                         >
                             {word}
                         </span>
-                        {!isLast && (
-                            <span className="text-zinc-400">
-                                {isSecondLast ? ", and " : separator}
-                            </span>
-                        )}
+                        <span> </span>
                     </span>
                 );
             })}
